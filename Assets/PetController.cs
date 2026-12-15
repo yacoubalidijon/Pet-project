@@ -1,16 +1,80 @@
+using System.Timers;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PetController : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public string PetName = "Sunny";
+
+    public int health = 100;
+    public int hunger = 100;
+    public int energy = 100;
+    public int fun = 100;
+    public float timerHunger = 0f;
+    public float timerHealth = 0f;
+
+    public void Feed()
+    {
+        hunger += 5;
+
+        if (hunger > 100)
+        {
+            hunger = 100;
+        }
+    }
+
+    public void Play()
+    {
+        fun += 10;
+
+        if (fun > 100)
+        {
+            fun = 100;
+        }
+    }
+
+    public void Sleep()
+    {
+        energy += 20;
+
+        if (energy > 100)
+        {
+            energy = 100;
+        }
+    }
+
     void Start()
     {
-        
+        Debug.Log("Bonjour, je suis " + PetName) ;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        timerHunger += Time.deltaTime;
+        timerHealth += Time.deltaTime;
+        if(timerHunger >= 30f)
+        {
+            hunger -= 1;
+            timerHunger = 0f;
+            if (hunger < 0)
+            {
+                hunger = 0;
+            }
+            Debug.Log(hunger);
+        }
+        if (hunger == 0)
+        {
+            if (timerHealth == 20f)
+            {
+                health -= 1;
+                timerHealth = 0;
+                if (health == 0)
+                {
+                    Debug.Log("Bro est dead");
+                }
+            }
+        }
     }
 }
