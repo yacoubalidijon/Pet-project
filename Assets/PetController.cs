@@ -76,5 +76,9 @@ public class PetController : MonoBehaviour
                 }
             }
         }
+        else
+        {
+            timerHealth = 0f;
+        }
     }
 }
