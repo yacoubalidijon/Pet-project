@@ -13,12 +13,14 @@ public class PetController : MonoBehaviour
     public int hunger = 100;
     public int energy = 100;
     public int fun = 100;
+    public float timer = 0f;
     public float timerHunger = 0f;
     public float timerHealth = 0f;
     public float timerSleep = 0f;
     public float timerEnergy = 0f;
     public bool eat = false;
     public bool sleeping = false;
+    public bool resting = true;
 
     public void Feed()
     {
@@ -66,6 +68,7 @@ public class PetController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        timer += Time.deltaTime;
         timerHunger += Time.deltaTime;
         timerHealth += Time.deltaTime;
 
@@ -97,6 +100,7 @@ public class PetController : MonoBehaviour
         if (room.InBedroom == false)
         {
             sleeping = false;
+            timerSleep = 0f;
         }
         if (sleeping == true)
         {
@@ -105,6 +109,16 @@ public class PetController : MonoBehaviour
         else
         {
             dark.SetActive(false);
+        }
+
+        if (timer >= 60f)
+        {
+            resting = true;
+        }
+        if (Input.anyKey)
+        {
+            timer = 0f;
+            resting = false;
         }
     }
 }
