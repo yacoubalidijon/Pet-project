@@ -6,6 +6,8 @@ public class PetController : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public string PetName = "Sunny";
+    public RightButton room;
+    public GameObject dark;
 
     public int health = 100;
     public int hunger = 100;
@@ -13,6 +15,10 @@ public class PetController : MonoBehaviour
     public int fun = 100;
     public float timerHunger = 0f;
     public float timerHealth = 0f;
+    public float timerSleep = 0f;
+    public float timerEnergy = 0f;
+    public bool eat = false;
+    public bool sleeping = false;
 
     public void Feed()
     {
@@ -36,17 +42,25 @@ public class PetController : MonoBehaviour
 
     public void Sleep()
     {
-        energy += 20;
+        dark.SetActive(true);
+        timerSleep += Time.deltaTime;
 
-        if (energy > 100)
+        if(timerSleep >= 45f)
         {
-            energy = 100;
+            energy += 1;
+            timerHunger = 0f;
+            if (energy > 100)
+            {
+                energy = 100;
+            }
+            Debug.Log(hunger);
         }
     }
 
     void Start()
     {
         Debug.Log("Bonjour, je suis " + PetName) ;
+        dark.SetActive(false);
     }
 
     // Update is called once per frame
@@ -54,6 +68,7 @@ public class PetController : MonoBehaviour
     {
         timerHunger += Time.deltaTime;
         timerHealth += Time.deltaTime;
+
         if(timerHunger >= 30f)
         {
             hunger -= 1;
@@ -62,14 +77,13 @@ public class PetController : MonoBehaviour
             {
                 hunger = 0;
             }
-            Debug.Log(hunger);
         }
         if (hunger == 0)
         {
-            if (timerHealth == 20f)
+            if (timerHealth >= 20f)
             {
                 health -= 1;
-                timerHealth = 0;
+                timerHealth = 0f;
                 if (health == 0)
                 {
                     Debug.Log("Bro est dead");
@@ -79,6 +93,18 @@ public class PetController : MonoBehaviour
         else
         {
             timerHealth = 0f;
+        }
+        if (room.InBedroom == false)
+        {
+            sleeping = false;
+        }
+        if (sleeping == true)
+        {
+            Sleep();
+        }
+        else
+        {
+            dark.SetActive(false);
         }
     }
 }
