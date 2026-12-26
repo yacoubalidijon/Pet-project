@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class LeftButton : MonoBehaviour
 {
-    public RightButton room;
 
     public GameObject livingRoom;
     public GameObject bedroom;
     public LayerMask clickableLayers;
+    public RoomManagement room;
     void Update()
     {
         if (Input.GetMouseButtonDown(0))
@@ -18,10 +18,11 @@ public class LeftButton : MonoBehaviour
             if (hit.collider != null && hit.collider.gameObject == gameObject)
             {
                 Debug.Log("Cliqué !");
-                livingRoom.SetActive(false);
-                bedroom.SetActive(true);
-                room.InLivingRoom = false;
-                room.InBedroom = true;
+                room.ActualRoom -= 1;
+            if (room.ActualRoom < 0)
+            {
+                room.ActualRoom = 3;
+            }
             }
     }
 }

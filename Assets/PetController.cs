@@ -6,7 +6,7 @@ public class PetController : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public string PetName = "Sunny";
-    public RightButton room;
+    public RoomManagement room;
     public GameObject dark;
 
     public int health = 100;
@@ -18,6 +18,7 @@ public class PetController : MonoBehaviour
     public float timerHealth = 0f;
     public float timerSleep = 0f;
     public float timerEnergy = 0f;
+    public float timerFun = 0f;
     public bool eat = false;
     public bool sleeping = false;
     public bool resting = true;
@@ -55,7 +56,7 @@ public class PetController : MonoBehaviour
             {
                 energy = 100;
             }
-            Debug.Log(hunger);
+            
         }
     }
 
@@ -66,11 +67,22 @@ public class PetController : MonoBehaviour
     }
 
     // Update is called once per frame
+
+    void OnMouseDown()
+    {
+        Debug.Log("Caress");
+        fun += 5;
+        if (fun > 100)
+        {
+            fun = 100;
+        }
+    }
     void Update()
     {
         timer += Time.deltaTime;
         timerHunger += Time.deltaTime;
         timerHealth += Time.deltaTime;
+        timerFun += Time.deltaTime;
 
         if(timerHunger >= 30f)
         {
@@ -97,7 +109,7 @@ public class PetController : MonoBehaviour
         {
             timerHealth = 0f;
         }
-        if (room.InBedroom == false)
+        if (room.ActualRoom != 3)
         {
             sleeping = false;
             timerSleep = 0f;
@@ -119,6 +131,16 @@ public class PetController : MonoBehaviour
         {
             timer = 0f;
             resting = false;
+        }
+
+        if(timerFun >= 20f)
+        {
+            fun -= 1;
+            timerFun = 0f;
+            if (fun < 0)
+            {
+                fun = 0;
+            }
         }
     }
 }

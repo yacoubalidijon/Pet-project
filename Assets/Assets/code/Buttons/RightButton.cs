@@ -6,16 +6,11 @@ public class RightButton : MonoBehaviour
     public GameObject livingRoom;
     public GameObject bedroom;
     public LayerMask clickableLayers;
-    public bool InLivingRoom;
-    public bool InBedroom;
     public PetController pet;
+    public RoomManagement room;
 
     void Start()
     {
-        livingRoom.SetActive(true);
-        bedroom.SetActive(false);
-        InLivingRoom = true;
-        InBedroom = false;
     }
     void Update()
     {
@@ -28,10 +23,11 @@ public class RightButton : MonoBehaviour
             if (hit.collider != null && hit.collider.gameObject == gameObject)
             {
                 Debug.Log("Cliqué !");
-                livingRoom.SetActive(true);
-                bedroom.SetActive(false);
-                InLivingRoom = true;
-                InBedroom = false;
+                room.ActualRoom += 1;
+            if(room.ActualRoom > 3)
+            {
+                room.ActualRoom = 0;
+            }
             }
     }
 }

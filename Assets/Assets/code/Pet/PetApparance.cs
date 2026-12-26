@@ -7,6 +7,7 @@ public class PetApparance : MonoBehaviour
     public SpriteRenderer petRenderer;
     public Sprite SleepingSprite;
     public Sprite ChillSprite;
+    public Sprite BoredSprite;
     public Sprite StandingSprite;
     public Sprite WalkingSprite1;
     public Sprite WalkingSprite2;
@@ -28,6 +29,7 @@ IEnumerator WalkAnimation()
             yield return new WaitForSeconds(0.2f);
             petRenderer.sprite = WalkingSprite2;
             yield return new WaitForSeconds(0.2f);
+            
         }
     }
     // Update is called once per frame
@@ -45,8 +47,15 @@ IEnumerator WalkAnimation()
         }
         else if (walkCoroutine == null)
         {
+            if (pet.fun <= 50)
+            {
+                petRenderer.sprite = BoredSprite;
+            }
+            else
+            {
             petRenderer.sprite = StandingSprite;
             transform.localPosition = new Vector3(transform.position.x, -1.4f, transform.position.z);
+            }
         }
 
         if (petMove.horizontalMovement != 0 && !pet.sleeping && !pet.resting)

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AButton : MonoBehaviour
 {
-    public RightButton room;
+    public RoomManagement room;
     public PetController pet;
 
     public GameObject livingRoom;
@@ -19,14 +19,23 @@ public class AButton : MonoBehaviour
             if (hit.collider != null && hit.collider.gameObject == gameObject)
             {
                 Debug.Log("Cliqué A !");
-                if (room.InLivingRoom == true)
+                if (room.ActualRoom == 1)
                 {
                     pet.Feed();
                     Debug.Log("Manger");
                 }
-                else if (room.InBedroom == true)
+                else if (room.ActualRoom == 3)
                 {
-                    pet.sleeping = true;
+                    if (pet.sleeping == false)
+                    {
+                        pet.sleeping = true;
+                    }
+                    else
+                    {
+                        pet.sleeping = false;
+                        pet.timerSleep = 0;
+                    }
+                    
                 }
             }
     }
