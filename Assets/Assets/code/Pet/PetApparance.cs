@@ -38,12 +38,12 @@ IEnumerator WalkAnimation()
         if (pet.sleeping == true)
         {
             petRenderer.sprite = SleepingSprite;
-            transform.position = new Vector3(0, -1.85f, 0);
+            
         }
         else if (pet.resting)
         {
             petRenderer.sprite = ChillSprite;
-            transform.localPosition = new Vector3(transform.position.x, -1.4f, transform.position.z);
+            
         }
         else if (walkCoroutine == null)
         {
@@ -54,17 +54,16 @@ IEnumerator WalkAnimation()
             else
             {
             petRenderer.sprite = StandingSprite;
-            transform.localPosition = new Vector3(transform.position.x, -1.4f, transform.position.z);
             }
         }
 
         if (petMove.horizontalMovement != 0 && !pet.sleeping && !pet.resting)
-{
-        if (walkCoroutine == null)
         {
-            walkCoroutine = StartCoroutine(WalkAnimation());
+            if (walkCoroutine == null)
+            {
+                walkCoroutine = StartCoroutine(WalkAnimation());
+            }
         }
-    }
     else
     {
         if (walkCoroutine != null)

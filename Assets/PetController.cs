@@ -8,6 +8,7 @@ public class PetController : MonoBehaviour
     public string PetName = "Sunny";
     public RoomManagement room;
     public GameObject dark;
+    public Rigidbody2D rb;
 
     public int health = 100;
     public int hunger = 100;
@@ -22,6 +23,8 @@ public class PetController : MonoBehaviour
     public bool eat = false;
     public bool sleeping = false;
     public bool resting = true;
+    public bool freedom = false;
+    public GameObject Ground;
 
     public void Feed()
     {
@@ -64,6 +67,7 @@ public class PetController : MonoBehaviour
     {
         Debug.Log("Bonjour, je suis " + PetName) ;
         dark.SetActive(false);
+        transform.localPosition = new Vector3(0, -1.4f, 0);
     }
 
     // Update is called once per frame
@@ -123,23 +127,43 @@ public class PetController : MonoBehaviour
             dark.SetActive(false);
         }
 
-        if (timer >= 60f)
+        if (timer >= 20f)
         {
-            resting = true;
+            if(room.Inside == true)
+            {
+                resting = true;
+            }
+            else
+            {
+                freedom = true;
+            }
         }
         if (Input.anyKey)
         {
             timer = 0f;
             resting = false;
+            freedom = false;
         }
 
         if(timerFun >= 20f)
         {
-            fun -= 1;
-            timerFun = 0f;
-            if (fun < 0)
+            if(!freedom)
             {
-                fun = 0;
+                fun -= 1;
+                timerFun = 0f;
+                if (fun < 0)
+                {
+                    fun = 0;
+                }
+            }
+            else
+            {
+                fun += 2;
+                timerFun = 0f;
+                if (fun > 100)
+                {
+                    fun = 100;
+                }
             }
         }
     }
