@@ -506,7 +506,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &394779311
 SpriteRenderer:
   serializedVersion: 3
@@ -836,7 +836,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &623170941
 SpriteRenderer:
   serializedVersion: 3
@@ -1569,7 +1569,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1189646078
 SpriteRenderer:
   serializedVersion: 3
@@ -1908,11 +1908,11 @@ GameObject:
   - component: {fileID: 1256215939}
   m_Layer: 0
   m_Name: Ground
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1256215936
 Transform:
   m_ObjectHideFlags: 0
@@ -2204,7 +2204,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.5}
+  m_Offset: {x: 0, y: -2.495134}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -2214,7 +2214,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 12, y: 3}
+  m_Size: {x: 12, y: 1.0097317}
   m_EdgeRadius: 0
 --- !u!1 &1306320114
 GameObject:
@@ -2583,7 +2583,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1617805510
 SpriteRenderer:
   serializedVersion: 3
@@ -2718,10 +2718,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 2952235738724630170, guid: 7b280148047764b46b73ab26ec43e7f6, type: 3}
-  m_Type: 0
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 4
+  m_FillMethod: 0
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
@@ -2956,6 +2956,8 @@ MonoBehaviour:
   eat: 0
   sleeping: 0
   resting: 1
+  freedom: 0
+  Ground: {fileID: 1256215935}
 --- !u!50 &1845330258
 Rigidbody2D:
   serializedVersion: 5
@@ -2997,11 +2999,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PetMovement
   pet: {fileID: 1845330256}
   room: {fileID: 1845330262}
-  MovementSpeed: 5
+  MovementSpeed: 3.5
+  JumpForce: 15
   rb: {fileID: 1845330258}
   velocity: {x: 0, y: 0, z: 0}
-  walking: 0
+  IsWalking: 0
+  IsJumping: 0
+  IsGrounded: 0
   horizontalMovement: 0
+  timerWalk: 0
+  PetDirection: 0
 --- !u!61 &1845330260
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3357,7 +3364,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1961090700
 SpriteRenderer:
   serializedVersion: 3
